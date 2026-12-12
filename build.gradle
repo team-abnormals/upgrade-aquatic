@@ -83,9 +83,9 @@ dependencies {
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei}"
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
 
-    implementation "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
-    implementation "maven.modrinth:vanillabackport:${vanillabackport}"
-    implementation "maven.modrinth:platform:${platform}"
+    datagenCompile "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
+    datagenCompile "maven.modrinth:vanillabackport:${vanillabackport}"
+    datagenCompile "maven.modrinth:platform:${platform}"
 }
 
 repositories {

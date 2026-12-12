@@ -3,6 +3,7 @@ package com.teamabnormals.upgrade_aquatic.common.block;
 import com.teamabnormals.upgrade_aquatic.common.block.entity.BedrollBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -56,6 +57,12 @@ public class BedrollBlock extends BedBlock implements SimpleWaterloggedBlock {
 		}
 
 		return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+	}
+
+	@Override
+	public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
+		entity.setDeltaMovement(entity.getDeltaMovement().multiply(1.0F, 0.0F, 1.0F));
+		entity.setDeltaMovement(entity.getDeltaMovement().multiply(1.0F, 0.0F, 1.0F));
 	}
 
 	@Nullable
