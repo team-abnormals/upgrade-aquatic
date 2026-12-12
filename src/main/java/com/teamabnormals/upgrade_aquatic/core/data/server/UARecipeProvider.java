@@ -1,6 +1,7 @@
 package com.teamabnormals.upgrade_aquatic.core.data.server;
 
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.boatload.core.data.server.BoatloadRecipeProvider;
 import com.teamabnormals.upgrade_aquatic.common.block.CoralType;
 import com.teamabnormals.upgrade_aquatic.core.UpgradeAquatic;
@@ -8,6 +9,7 @@ import com.teamabnormals.upgrade_aquatic.core.other.UAConstants;
 import com.teamabnormals.upgrade_aquatic.core.other.tags.UAItemTags;
 import com.teamabnormals.upgrade_aquatic.core.registry.UAItems;
 import com.teamabnormals.upgrade_aquatic.integration.boatload.UABoatTypes;
+import com.teamabnormals.upgrade_aquatic.integration.farmersdelight.FDRecipeProvider;
 import com.teamabnormals.woodworks.core.data.server.WoodworksRecipeProvider;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.BlockFamily;
@@ -222,6 +224,8 @@ public class UARecipeProvider extends BlueprintRecipeProvider {
 
 		conditionalRecipe(output, ShapelessRecipeBuilder.shapeless(BUILDING_BLOCKS, KELPY_COBBLESTONE_BRICKS).requires(UAConstants.COBBLESTONE_BRICKS).requires(Blocks.KELP).group("kelpy_cobblestone_bricks").unlockedBy("has_kelp", has(Blocks.KELP)), getModConversionRecipeName(KELPY_COBBLESTONE_BRICKS, Blocks.KELP), cnc);
 		conditionalRecipe(output, ShapelessRecipeBuilder.shapeless(BUILDING_BLOCKS, KELPY_COBBLESTONE_TILES).requires(UAConstants.COBBLESTONE_TILES).requires(Blocks.KELP).group("kelpy_cobblestone_tiles").unlockedBy("has_kelp", has(Blocks.KELP)), getModConversionRecipeName(KELPY_COBBLESTONE_TILES, Blocks.KELP), cnc);
+
+		if (CompatUtil.farmersDelight()) FDRecipeProvider.addRecipes(output);
 	}
 
 	public void coralBlockRecipe(RecipeOutput consumer, ItemLike coralBlock, ItemLike coral, TagKey<Item> itemTag) {
@@ -235,7 +239,6 @@ public class UARecipeProvider extends BlueprintRecipeProvider {
 	public void conditionalStonecutterRecipe(RecipeOutput consumer, ICondition condition, RecipeCategory category, ItemLike output, ItemLike input, int count) {
 		conditionalRecipe(consumer, SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), category, output, count).unlockedBy(getHasName(input), has(input)), this.getModConversionRecipeName(output, input).withSuffix("_stonecutting"), condition);
 	}
-
 
 	@Override
 	public void smeltingRecipe(RecipeOutput recipeOutput, List<ItemLike> inputs, RecipeCategory category, ItemLike output, float xp, int cookTime, String group) {

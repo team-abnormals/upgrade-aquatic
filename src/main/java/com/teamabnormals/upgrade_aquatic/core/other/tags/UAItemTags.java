@@ -4,7 +4,6 @@ import com.teamabnormals.blueprint.core.util.TagUtil;
 import com.teamabnormals.upgrade_aquatic.core.UpgradeAquatic;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 
 public class UAItemTags {
 	public static final TagKey<Item> DRIFTWOOD_LOGS = itemTag("driftwood_logs");

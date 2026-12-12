@@ -10,6 +10,7 @@ license = "https://github.com/team-abnormals/upgrade-aquatic/blob/main/LICENSE.t
     modId = "upgrade_aquatic"
     version = "${mod_version}"
     logoFile = "logo.png"
+    enumExtensions = "META-INF/enum_extensions.json"
     itemIcon = "upgrade_aquatic:pike"
     configBackground = "upgrade_aquatic:textures/block/coralstone.png"
     authors = "Team Abnormals"

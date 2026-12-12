@@ -31,8 +31,8 @@ public class UAItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(UABlockTags.DRIFTWOOD_LOGS, UAItemTags.DRIFTWOOD_LOGS);
 		this.copy(UABlockTags.RIVER_LOGS, UAItemTags.RIVER_LOGS);
 
-		this.tag(ItemTags.BOATS).add(DRIFTWOOD_BOAT.getFirst().get(), RIVER_BOAT.getFirst().get());
-		this.tag(ItemTags.CHEST_BOATS).add(DRIFTWOOD_BOAT.getSecond().get(), RIVER_BOAT.getSecond().get());
+		this.tag(ItemTags.BOATS).add(DRIFTWOOD_BOAT.get(), RIVER_BOAT.get());
+		this.tag(ItemTags.CHEST_BOATS).add(DRIFTWOOD_CHEST_BOAT.get(), RIVER_CHEST_BOAT.get());
 		this.tag(BlueprintItemTags.FURNACE_BOATS).add(DRIFTWOOD_FURNACE_BOAT.get(), RIVER_FURNACE_BOAT.get());
 		this.tag(BlueprintItemTags.LARGE_BOATS).add(LARGE_DRIFTWOOD_BOAT.get(), LARGE_RIVER_BOAT.get());
 

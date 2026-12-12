@@ -1,11 +1,11 @@
 package com.teamabnormals.upgrade_aquatic.core.registry;
 
-import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
+import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
-import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.upgrade_aquatic.common.item.*;
 import com.teamabnormals.upgrade_aquatic.core.UpgradeAquatic;
+import com.teamabnormals.upgrade_aquatic.core.other.UAEnums;
 import com.teamabnormals.upgrade_aquatic.core.registry.datapack.UAJukeboxSongs;
 import com.teamabnormals.upgrade_aquatic.core.registry.helper.UAItemSubRegistryHelper;
 import com.teamabnormals.upgrade_aquatic.integration.boatload.UABoatTypes;
@@ -15,24 +15,25 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-import java.util.function.Predicate;
-
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.modLoaded;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
 public class UAItems {
 	public static final UAItemSubRegistryHelper ITEMS = UpgradeAquatic.REGISTRY_HELPER.getItemSubHelper();
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> DRIFTWOOD_BOAT = ITEMS.createBoatAndChestBoatItem("driftwood", UABlocks.DRIFTWOOD_PLANKS, false);
+	public static final DeferredItem<Item> DRIFTWOOD_BOAT = ITEMS.createItem("driftwood_boat", () -> new BoatItem(false, UAEnums.DRIFTWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> DRIFTWOOD_CHEST_BOAT = ITEMS.createItem("driftwood_chest_boat", () -> new BoatItem(true, UAEnums.DRIFTWOOD_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> DRIFTWOOD_FURNACE_BOAT = ITEMS.createItem("driftwood_furnace_boat", ModList.get().isLoaded("boatload") ? UABoatTypes.DRIFTWOOD_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_DRIFTWOOD_BOAT = ITEMS.createItem("large_driftwood_boat", ModList.get().isLoaded("boatload") ? UABoatTypes.LARGE_DRIFTWOOD_BOAT : () -> new Item(new Item.Properties()));
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> RIVER_BOAT = ITEMS.createBoatAndChestBoatItem("river", UABlocks.RIVER_PLANKS, false);
+
+	public static final DeferredItem<Item> RIVER_BOAT = ITEMS.createItem("river_boat", () -> new BoatItem(false, UAEnums.RIVER_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
+	public static final DeferredItem<Item> RIVER_CHEST_BOAT = ITEMS.createItem("river_chest_boat", () -> new BoatItem(true, UAEnums.RIVER_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> RIVER_FURNACE_BOAT = ITEMS.createItem("river_furnace_boat", ModList.get().isLoaded("boatload") ? UABoatTypes.RIVER_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_RIVER_BOAT = ITEMS.createItem("large_river_boat", ModList.get().isLoaded("boatload") ? UABoatTypes.LARGE_RIVER_BOAT : () -> new Item(new Item.Properties()));
 
@@ -93,17 +94,13 @@ public class UAItems {
 				.tab(TOOLS_AND_UTILITIES)
 				.addItemsAfter(of(Items.SALMON_BUCKET), PIKE_BUCKET, PERCH_BUCKET, LIONFISH_BUCKET)
 				.addItemsAfter(of(Items.AXOLOTL_BUCKET), NAUTILUS_BUCKET, SQUID_BUCKET, GLOW_SQUID_BUCKET)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), DRIFTWOOD_BOAT.getFirst(), DRIFTWOOD_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), DRIFTWOOD_FURNACE_BOAT, LARGE_DRIFTWOOD_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), RIVER_BOAT.getFirst(), RIVER_BOAT.getSecond())
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), RIVER_FURNACE_BOAT, LARGE_RIVER_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), DRIFTWOOD_BOAT, DRIFTWOOD_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), DRIFTWOOD_FURNACE_BOAT, LARGE_DRIFTWOOD_BOAT)
+				.addItemsBefore(of(Items.BAMBOO_RAFT), RIVER_BOAT, RIVER_CHEST_BOAT)
+				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), RIVER_FURNACE_BOAT, LARGE_RIVER_BOAT)
 				.addItemsAfter(of(Items.MUSIC_DISC_5), MUSIC_DISC_ATLANTIS)
 				.tab(SPAWN_EGGS)
 				.addSpawnEggsAlphabetically(NAUTILUS_SPAWN_EGG, PIKE_SPAWN_EGG, LIONFISH_SPAWN_EGG, PERCH_SPAWN_EGG, THRASHER_SPAWN_EGG, GREAT_THRASHER_SPAWN_EGG);
-	}
-
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
 	}
 
 	public static class UAFoods {

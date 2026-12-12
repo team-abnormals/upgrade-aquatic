@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "upgrade_aquatic:block/driftwood_cabinet_front_open",
+    "side": "upgrade_aquatic:block/driftwood_cabinet_side",
+    "top": "upgrade_aquatic:block/driftwood_cabinet_top"
+  }
+}

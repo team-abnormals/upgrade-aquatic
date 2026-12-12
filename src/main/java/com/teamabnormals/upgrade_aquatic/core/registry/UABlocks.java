@@ -1,10 +1,7 @@
 package com.teamabnormals.upgrade_aquatic.core.registry;
 
 import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.block.BlueprintBeehiveBlock;
-import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
-import com.teamabnormals.blueprint.common.block.LeafPileBlock;
-import com.teamabnormals.blueprint.common.block.LogBlock;
+import com.teamabnormals.blueprint.common.block.*;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSignBlock;
@@ -16,10 +13,10 @@ import com.teamabnormals.blueprint.common.block.thatch.ThatchSlabBlock;
 import com.teamabnormals.blueprint.common.block.thatch.ThatchStairBlock;
 import com.teamabnormals.blueprint.core.api.BlockSetTypeRegistryHelper;
 import com.teamabnormals.blueprint.core.api.WoodTypeRegistryHelper;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil.WoodSetProperties;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
-import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.upgrade_aquatic.common.block.*;
 import com.teamabnormals.upgrade_aquatic.common.block.JellyTorchBlock.JellyTorchType;
 import com.teamabnormals.upgrade_aquatic.common.block.coralstone.CoralstoneBlock;
@@ -30,13 +27,11 @@ import com.teamabnormals.upgrade_aquatic.core.UpgradeAquatic;
 import com.teamabnormals.upgrade_aquatic.core.other.UAConstants;
 import com.teamabnormals.upgrade_aquatic.core.other.UATreeGrowers;
 import com.teamabnormals.upgrade_aquatic.core.registry.helper.UABlockSubRegistryHelper;
+import com.teamabnormals.upgrade_aquatic.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.upgrade_aquatic.integration.vanillabackport.VBIntegration;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -49,9 +44,10 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.modLoaded;
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -376,6 +372,8 @@ public class UABlocks {
 	public static final DeferredBlock<Block> DRIFTWOOD_BEEHIVE = BLOCKS.createBlock("driftwood_beehive", () -> new BlueprintBeehiveBlock(UAProperties.DRIFTWOOD.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> DRIFTWOOD_CHEST = BLOCKS.createChestBlock("driftwood", UAProperties.DRIFTWOOD.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_DRIFTWOOD_CHEST = BLOCKS.createTrappedChestBlock("driftwood", UAProperties.DRIFTWOOD.chest());
+	public static final DeferredBlock<Block> DRIFTWOOD_CABINET = BLOCKS.createBlock("driftwood_cabinet", CompatUtil.farmersDelight() ? FDIntegration.DRIFTWOOD_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> DRIFTWOOD_SHELF = BLOCKS.createBlock("driftwood_shelf", CompatUtil.vanillaBackport() ? VBIntegration.DRIFTWOOD_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> STRIPPED_RIVER_LOG = BLOCKS.createBlock("stripped_river_log", () -> new RotatedPillarBlock(UAProperties.RIVER_WOOD.log()));
 	public static final DeferredBlock<Block> STRIPPED_RIVER_WOOD = BLOCKS.createBlock("stripped_river_wood", () -> new RotatedPillarBlock(UAProperties.RIVER_WOOD.log()));
@@ -403,16 +401,18 @@ public class UABlocks {
 	public static final DeferredBlock<Block> RIVER_LEAF_PILE = BLOCKS.createBlock("river_leaf_pile", () -> new LeafPileBlock(UAProperties.RIVER_WOOD.leafPile()));
 	public static final DeferredBlock<BlueprintChestBlock> RIVER_CHEST = BLOCKS.createChestBlock("river", UAProperties.RIVER_WOOD.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_RIVER_CHEST = BLOCKS.createTrappedChestBlock("river", UAProperties.RIVER_WOOD.chest());
+	public static final DeferredBlock<Block> RIVER_CABINET = BLOCKS.createBlock("river_cabinet", CompatUtil.farmersDelight() ? FDIntegration.RIVER_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> RIVER_SHELF = BLOCKS.createBlock("river_shelf", CompatUtil.vanillaBackport() ? VBIntegration.RIVER_SHELF : BlueprintShelfBlock::new);
 
 	public static void setupTabEditors() {
 		CreativeModeTabContentsPopulator.mod(UpgradeAquatic.MOD_ID)
 				.tab(BUILDING_BLOCKS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), DRIFTWOOD_LOG, DRIFTWOOD, STRIPPED_DRIFTWOOD_LOG, STRIPPED_DRIFTWOOD, DRIFTWOOD_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), DRIFTWOOD_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), DRIFTWOOD_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK),
 						DRIFTWOOD_STAIRS, DRIFTWOOD_SLAB, DRIFTWOOD_FENCE, DRIFTWOOD_FENCE_GATE, DRIFTWOOD_DOOR, DRIFTWOOD_TRAPDOOR, DRIFTWOOD_PRESSURE_PLATE, DRIFTWOOD_BUTTON,
 						RIVER_LOG, RIVER_WOOD, STRIPPED_RIVER_LOG, STRIPPED_RIVER_WOOD, RIVER_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), RIVER_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), RIVER_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), RIVER_STAIRS, RIVER_SLAB, RIVER_FENCE, RIVER_FENCE_GATE, RIVER_DOOR, RIVER_TRAPDOOR, RIVER_PRESSURE_PLATE, RIVER_BUTTON)
 				.addItemsBefore(of(Blocks.SANDSTONE), BEACHGRASS_THATCH, BEACHGRASS_THATCH_STAIRS, BEACHGRASS_THATCH_SLAB)
 				.addItemsBefore(of(Blocks.SMOOTH_STONE), KELPY_COBBLESTONE, KELPY_COBBLESTONE_STAIRS, KELPY_COBBLESTONE_SLAB, KELPY_COBBLESTONE_WALL)
@@ -457,7 +457,7 @@ public class UABlocks {
 				.addItemsBefore(of(Blocks.DRIED_KELP_BLOCK), PICKERELWEED_BLOCK, BOILED_PICKERELWEED_BLOCK, KELP_BLOCK)
 				.addItemsBefore(of(Blocks.MUSHROOM_STEM), DRIFTWOOD_LOG, RIVER_LOG)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), RIVER_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, "woodworks"), RIVER_LEAF_PILE)
+				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), RIVER_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA), RIVER_SAPLING)
 				.addItemsBefore(of(Blocks.TORCHFLOWER), WHITE_SEAROCKET, PINK_SEAROCKET)
 				.addItemsBefore(of(Blocks.PITCHER_PLANT), FLOWERING_RUSH)
@@ -472,30 +472,21 @@ public class UABlocks {
 				.addItemsAfter(of(Blocks.HONEY_BLOCK), MULBERRY_JAM_BLOCK)
 				.addItemsBefore(of(Blocks.SCULK_SENSOR), ELDER_EYE);
 
-		CreativeModeTabContentsPopulator.mod("berry_good_" + UpgradeAquatic.MOD_ID)
+		CreativeModeTabContentsPopulator.mod(UAConstants.BERRY_GOOD + UpgradeAquatic.MOD_ID)
 				.tab(NATURAL_BLOCKS)
 				.addItemsAfter(ofID(UAConstants.GLOW_BERRY_BASKET), MULBERRY_PUNNET);
 
-		CreativeModeTabContentsPopulator.mod("woodworks_" + UpgradeAquatic.MOD_ID)
+		CreativeModeTabContentsPopulator.mod(CompatUtil.WOODWORKS + UpgradeAquatic.MOD_ID)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(UAConstants.BAMBOO_LADDER), DRIFTWOOD_LADDER, RIVER_LADDER)
-				.addItemsBefore(ofID(UAConstants.BAMBOO_BEEHIVE), DRIFTWOOD_BEEHIVE, RIVER_BEEHIVE)
-				.addItemsBefore(ofID(UAConstants.BAMBOO_BOOKSHELF), DRIFTWOOD_BOOKSHELF, CHISELED_DRIFTWOOD_BOOKSHELF, RIVER_BOOKSHELF, CHISELED_RIVER_BOOKSHELF)
-				.addItemsBefore(ofID(UAConstants.BAMBOO_CLOSET), DRIFTWOOD_CHEST, RIVER_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), DRIFTWOOD_LADDER, RIVER_LADDER)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), DRIFTWOOD_BEEHIVE, RIVER_BEEHIVE)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), DRIFTWOOD_BOOKSHELF, CHISELED_DRIFTWOOD_BOOKSHELF, RIVER_BOOKSHELF, CHISELED_RIVER_BOOKSHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), DRIFTWOOD_CHEST, RIVER_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), DRIFTWOOD_SHELF, RIVER_SHELF)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(UAConstants.TRAPPED_BAMBOO_CLOSET), TRAPPED_DRIFTWOOD_CHEST, TRAPPED_RIVER_CHEST);
-	}
-
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, ItemLike fallback, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) ? of(BuiltInRegistries.ITEM.get(location)) : of(fallback)).test(stack);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(BuiltInRegistries.ITEM.get(location)).test(stack));
+				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_DRIFTWOOD_CHEST, TRAPPED_RIVER_CHEST)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), UABlocks.DRIFTWOOD_CABINET, UABlocks.RIVER_CABINET);
 	}
 
 	public static final class UAProperties {

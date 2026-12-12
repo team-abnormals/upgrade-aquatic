@@ -1,8 +1,17 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "boatload"
+      "type": "blueprint:and",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "boatload"
+        },
+        {
+          "type": "boatload:config",
+          "value": "furnace_boats"
+        }
+      ]
     }
   ],
   "parent": "minecraft:recipes/root",

@@ -1,0 +1,250 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_body"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_body",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_body",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_body",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unpowered"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unpowered",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unpowered",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unpowered",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unconnected"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unconnected",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unconnected",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_unconnected",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_left"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_center"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_center",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_center",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_center",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_right"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "upgrade_aquatic:block/river_shelf_shelf_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    }
+  ]
+}

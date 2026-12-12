@@ -1,7 +1,7 @@
 package com.teamabnormals.upgrade_aquatic.core;
 
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
-import com.teamabnormals.gallery.core.data.client.GalleryItemModelProvider;
 import com.teamabnormals.upgrade_aquatic.core.data.client.UABlockStateProvider;
 import com.teamabnormals.upgrade_aquatic.core.data.client.UAItemModelProvider;
 import com.teamabnormals.upgrade_aquatic.core.data.client.UASpriteSourceProvider;
@@ -16,6 +16,8 @@ import com.teamabnormals.upgrade_aquatic.core.registry.datapack.UADecoratedPotPa
 import com.teamabnormals.upgrade_aquatic.core.registry.datapack.UAWorldCarvers;
 import com.teamabnormals.upgrade_aquatic.core.registry.helper.UABlockSubRegistryHelper;
 import com.teamabnormals.upgrade_aquatic.core.registry.helper.UAItemSubRegistryHelper;
+import com.teamabnormals.upgrade_aquatic.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.upgrade_aquatic.integration.vanillabackport.VBIntegration;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -70,6 +72,9 @@ public class UpgradeAquatic {
 
 		container.registerConfig(ModConfig.Type.COMMON, UAConfig.COMMON_SPEC);
 		container.registerConfig(ModConfig.Type.CLIENT, UAConfig.CLIENT_SPEC);
+
+		if (CompatUtil.farmersDelight()) bus.register(FDIntegration.class);
+		if (CompatUtil.vanillaBackport()) bus.register(VBIntegration.class);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
@@ -109,8 +114,6 @@ public class UpgradeAquatic {
 		generator.addProvider(client, new UABlockStateProvider(output, helper));
 		generator.addProvider(client, new UASpriteSourceProvider(output, provider, helper));
 		generator.addProvider(client, new UAItemModelProvider(output, helper));
-
-		generator.addProvider(client, new GalleryItemModelProvider(MOD_ID, output, helper, provider));
 	}
 
 	private void registerCCCompat(IEventBus bus) {

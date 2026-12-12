@@ -29,9 +29,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -69,7 +67,7 @@ public class UALootTableProvider extends LootTableProvider {
 	}
 
 	private static class UABlockLoot extends BlockLootSubProvider {
-		private static final Set<Item> EXPLOSION_RESISTANT = Stream.of(Blocks.DRAGON_EGG, Blocks.BEACON, Blocks.CONDUIT, Blocks.SKELETON_SKULL, Blocks.WITHER_SKELETON_SKULL, Blocks.PLAYER_HEAD, Blocks.ZOMBIE_HEAD, Blocks.CREEPER_HEAD, Blocks.DRAGON_HEAD, Blocks.PIGLIN_HEAD, Blocks.SHULKER_BOX, Blocks.BLACK_SHULKER_BOX, Blocks.BLUE_SHULKER_BOX, Blocks.BROWN_SHULKER_BOX, Blocks.CYAN_SHULKER_BOX, Blocks.GRAY_SHULKER_BOX, Blocks.GREEN_SHULKER_BOX, Blocks.LIGHT_BLUE_SHULKER_BOX, Blocks.LIGHT_GRAY_SHULKER_BOX, Blocks.LIME_SHULKER_BOX, Blocks.MAGENTA_SHULKER_BOX, Blocks.ORANGE_SHULKER_BOX, Blocks.PINK_SHULKER_BOX, Blocks.PURPLE_SHULKER_BOX, Blocks.RED_SHULKER_BOX, Blocks.WHITE_SHULKER_BOX, Blocks.YELLOW_SHULKER_BOX).map(ItemLike::asItem).collect(Collectors.toSet());
+		private static final Set<Item> EXPLOSION_RESISTANT = Set.of();
 
 		private static final LootItemCondition.Builder HAS_SHEARS = MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR));
 
@@ -361,6 +359,8 @@ public class UALootTableProvider extends LootTableProvider {
 			this.add(TRAPPED_RIVER_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(RIVER_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
 			this.dropWhenSilkTouch(CHISELED_RIVER_BOOKSHELF.get());
+			this.add(RIVER_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(RIVER_SHELF.get());
 			this.add(RIVER_LEAVES.get(), (block) -> createLeavesDrops(block, RIVER_SAPLING.get(), RIVER_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(DRIFTWOOD_PLANKS.get());
@@ -384,6 +384,8 @@ public class UALootTableProvider extends LootTableProvider {
 			this.add(DRIFTWOOD_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(TRAPPED_DRIFTWOOD_CHEST.get(), this::createNameableBlockEntityTable);
 			this.add(DRIFTWOOD_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
+			this.add(DRIFTWOOD_CABINET.get(), this::createNameableBlockEntityTable);
+			this.dropSelf(DRIFTWOOD_SHELF.get());
 			this.dropWhenSilkTouch(CHISELED_DRIFTWOOD_BOOKSHELF.get());
 
 			this.dropSelf(PINK_JELLY_TORCH.get());

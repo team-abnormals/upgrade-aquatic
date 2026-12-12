@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unpowered",
+  "textures": {
+    "all": "upgrade_aquatic:block/driftwood_shelf",
+    "particle": "upgrade_aquatic:block/stripped_driftwood_log"
+  }
+}

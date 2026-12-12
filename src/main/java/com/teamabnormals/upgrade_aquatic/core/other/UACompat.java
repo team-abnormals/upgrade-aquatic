@@ -5,10 +5,7 @@ import com.teamabnormals.upgrade_aquatic.common.dispenser.TridentDispenseBehavio
 import com.teamabnormals.upgrade_aquatic.core.registry.UABlocks;
 import com.teamabnormals.upgrade_aquatic.core.registry.datapack.UADecoratedPotPatterns;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.fml.util.ObfuscationReflectionHelper;
 
 public class UACompat {
 

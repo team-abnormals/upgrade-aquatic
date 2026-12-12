@@ -20,10 +20,14 @@ public class UABlockStateProvider extends BlueprintBlockStateProvider {
 		this.hangingSignBlocks(UABlocks.STRIPPED_DRIFTWOOD_LOG, UABlocks.DRIFTWOOD_HANGING_SIGNS.getFirst(), UABlocks.DRIFTWOOD_HANGING_SIGNS.getSecond());
 		this.bookshelfBlock(DRIFTWOOD_PLANKS, DRIFTWOOD_BOOKSHELF);
 		this.chiseledBookshelfBlock(CHISELED_DRIFTWOOD_BOOKSHELF, BOTTOM_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(DRIFTWOOD_CABINET);
+		this.shelfBlock(DRIFTWOOD_SHELF, STRIPPED_DRIFTWOOD_LOG);
 
 		this.hangingSignBlocks(UABlocks.STRIPPED_RIVER_LOG, UABlocks.RIVER_HANGING_SIGNS.getFirst(), UABlocks.RIVER_HANGING_SIGNS.getSecond());
 		this.bookshelfBlock(RIVER_PLANKS, RIVER_BOOKSHELF);
 		this.chiseledBookshelfBlock(CHISELED_RIVER_BOOKSHELF, DEFAULT_BOOKSHELF_POSITIONS);
+		this.cabinetBlock(RIVER_CABINET);
+		this.shelfBlock(RIVER_SHELF, STRIPPED_RIVER_LOG);
 
 		this.blockFamily(UABlockFamilies.KELPY_COBBLESTONE_BRICKS_FAMILY);
 		this.blockFamily(UABlockFamilies.KELPY_COBBLESTONE_TILES_FAMILY);

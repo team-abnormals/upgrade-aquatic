@@ -87,6 +87,8 @@ public class UABlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_LADDERS).add(DRIFTWOOD_LADDER.get(), RIVER_LADDER.get());
 		this.tag(BlueprintBlockTags.WOODEN_BOOKSHELVES).add(DRIFTWOOD_BOOKSHELF.get(), RIVER_BOOKSHELF.get());
 		this.tag(BlueprintBlockTags.WOODEN_CHISELED_BOOKSHELVES).add(CHISELED_DRIFTWOOD_BOOKSHELF.get(), CHISELED_RIVER_BOOKSHELF.get());
+		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(DRIFTWOOD_CABINET.get(), RIVER_CABINET.get());
+		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(DRIFTWOOD_SHELF.get(), RIVER_SHELF.get());
 		this.tag(BlueprintBlockTags.LEAF_PILES).add(RIVER_LEAF_PILE.get());
 
 		this.tag(Tags.Blocks.COBBLESTONES_MOSSY).add(KELPY_COBBLESTONE.get());

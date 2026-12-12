@@ -2,41 +2,61 @@ plugins {
     id "java-library"
     id "idea"
     id "maven-publish"
-    id "net.neoforged.gradle.userdev" version "7.1.38"
-    id "me.modmuss50.mod-publish-plugin" version "1.0.0"
+    id "net.neoforged.moddev" version "2.0.148"
+    id "me.modmuss50.mod-publish-plugin" version "2.2.0"
 }
 
-version = "${project.mc_version}-${project.mod_version}"
+version = "${mc_version}-${mod_version}"
 group = "com.teamabnormals"
 
 base {
-    archivesName = project.mod_id
+    archivesName = mod_id
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-minecraft.accessTransformers.file rootProject.file("src/main/resources/META-INF/accesstransformer.cfg")
 
-runs {
-    configureEach {
-        systemProperty "forge.logging.markers", "REGISTRIES"
-        systemProperty "forge.logging.console.level", "debug"
-        systemProperty "blueprint.indev", "true"
+sourceSets {
+    data
+}
+
+neoForge {
+    version = neoforge
+
+    parchment {
+        minecraftVersion = mc_version
+        mappingsVersion = project.parchment
     }
-    client {
-        modSources {
-            add project.sourceSets.main
+
+    runs {
+        configureEach {
+            systemProperty "forge.logging.markers", "REGISTRIES"
+            systemProperty "forge.logging.console.level", "debug"
+            systemProperty "blueprint.indev", "true"
+        }
+
+        client {
+            client()
+            gameDirectory = file("runs/client")
+        }
+
+        server {
+            server()
+            gameDirectory = file("runs/server")
+        }
+
+        data {
+            data()
+            sourceSet = sourceSets.data
+            gameDirectory = file("runs/data")
+            programArguments.addAll "--mod", mod_id, "--all", "--output", file("src/generated/resources/").getAbsolutePath(), "--existing", file("src/main/resources/").getAbsolutePath(), "--existing-mod", "blueprint"
         }
     }
-    server {
-        modSources {
-            add project.sourceSets.main
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.data
         }
-    }
-    data {
-        modSources {
-            add project.sourceSets.main
-        }
-        arguments.addAll "--mod", project.mod_id, "--all", "--output", file("src/generated/resources/").getAbsolutePath(), "--existing", file("src/main/resources/").getAbsolutePath(), "--existing-mod", "blueprint"
     }
 }
 
@@ -44,30 +64,35 @@ sourceSets.main.resources {
     srcDir "src/generated/resources"
 }
 
-dependencies {
-    implementation "net.neoforged:neoforge:${project.neoforge}"
-    implementation "com.teamabnormals:blueprint:${project.mc_version}-${project.blueprint}"
-
-    implementation "com.teamabnormals:boatload:${project.mc_version}-${project.boatload}"
-    implementation "com.teamabnormals:clayworks:${project.mc_version}-${project.clayworks}"
-    implementation "com.teamabnormals:gallery:${project.mc_version}-${project.gallery}"
-    implementation "com.teamabnormals:woodworks:${project.mc_version}-${project.woodworks}"
-
-    compileOnly "mezz.jei:jei-${project.mc_version}-neoforge-api:${project.jei}"
-    runtimeOnly "mezz.jei:jei-${project.mc_version}-neoforge:${project.jei}"
+configurations {
+    datagenCompile
+    compileOnly.extendsFrom(datagenCompile)
+    getByName(sourceSets.data.compileClasspathConfigurationName).extendsFrom(compileClasspath)
+    getByName(sourceSets.data.runtimeClasspathConfigurationName).extendsFrom(runtimeClasspath)
+    getByName(sourceSets.data.implementationConfigurationName).extendsFrom(datagenCompile)
 }
 
-subsystems {
-    parchment {
-        minecraftVersion = "${project.mc_version}"
-        mappingsVersion = "${project.parchment}"
-    }
+dependencies {
+    implementation "com.teamabnormals:blueprint:${mc_version}-${blueprint}"
+
+    implementation "com.teamabnormals:boatload:${mc_version}-${boatload}"
+    implementation "com.teamabnormals:clayworks:${mc_version}-${clayworks}"
+    implementation "com.teamabnormals:gallery:${mc_version}-${gallery}"
+    implementation "com.teamabnormals:woodworks:${mc_version}-${woodworks}"
+
+    compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei}"
+    runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
+
+    implementation "maven.modrinth:farmers-delight:${mc_version}-${farmers_delight}"
+    implementation "maven.modrinth:vanillabackport:${vanillabackport}"
+    implementation "maven.modrinth:platform:${platform}"
 }
 
 repositories {
-    maven { url "https://maven.teamabnormals.com/" }
+    maven { url = "https://maven.teamabnormals.com/" }
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
+    maven { url = "https://api.modrinth.com/maven" }
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -81,11 +106,11 @@ tasks.withType(ProcessResources).configureEach {
 tasks.named("jar", Jar).configure {
     manifest {
         attributes([
-                "Specification-Title"     : project.mod_name,
+                "Specification-Title"     : mod_name,
                 "Specification-Vendor"    : "Team Abnormals",
                 "Specification-Version"   : "1",
-                "Implementation-Title"    : project.mod_name,
-                "Implementation-Version"  : project.mod_version,
+                "Implementation-Title"    : mod_name,
+                "Implementation-Version"  : mod_version,
                 "Implementation-Vendor"   : "Team Abnormals",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
@@ -112,38 +137,39 @@ publishMods {
     changelog = providers.fileContents(layout.projectDirectory.file("changelog.md")).asText
     type = STABLE
     modLoaders.add("neoforge")
-    version = project.mod_version
-    displayName = "${project.mod_name} ${project.mc_version} - ${project.mod_version}"
+    version = mod_version
+    displayName = "${mod_name} ${mc_version} - ${mod_version}"
 
     modrinth {
         announcementTitle = "<:modrinth:1428950505010364517> Download from Modrinth!"
         accessToken = providers.gradleProperty("MODRINTH_API_KEY")
-        projectId = project.modrinth_id
-        minecraftVersions.add(project.mc_version)
+        projectId = modrinth_id
+        minecraftVersions.add(mc_version)
+        environment = CLIENT_AND_SERVER
         requires("blueprint")
     }
 
     curseforge {
         announcementTitle = "<:curseforge:1428950488358850581> Download from CurseForge!"
         accessToken = providers.gradleProperty("CURSEFORGE_API_KEY")
-        projectId = project.curseforge_id
-        projectSlug = project.mod_id.replace('_', '-')
-        minecraftVersions.add(project.mc_version)
-        clientRequired = true
-        serverRequired = true
+        projectId = curseforge_id
+        projectSlug = mod_id
+        minecraftVersions.add(mc_version)
+        client = true
+        server = true
         requires("blueprint")
     }
 
-    discord() {
+    discord {
         webhookUrl = providers.gradleProperty("DISCORD_WEBHOOK")
         dryRunWebhookUrl = providers.gradleProperty("DISCORD_WEBHOOK_ALT")
         username = "Team Abnormals"
         content = changelog.map {
-            "## ${project.mod_name} ${project.mc_version} - ${project.mod_version}\n" + it
+            "## ${mod_name} ${mc_version} - ${mod_version}\n" + it
         }
         style {
             look = "MODERN"
-            thumbnailUrl = "https://i.slabfi.sh/icon_border/${project.mod_id}.png"
+            thumbnailUrl = "https://i.slabfi.sh/icon_border/${mod_id}.png"
             color = "#537db5"
         }
     }
