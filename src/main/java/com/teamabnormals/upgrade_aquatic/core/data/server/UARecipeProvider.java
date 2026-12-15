@@ -101,6 +101,8 @@ public class UARecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, DRIFTWOOD, DRIFTWOOD_LOG);
 		woodFromLogs(output, STRIPPED_DRIFTWOOD, STRIPPED_DRIFTWOOD_LOG);
 		hangingSign(output, DRIFTWOOD_HANGING_SIGNS.getFirst(), STRIPPED_DRIFTWOOD_LOG);
+		cabinet(output, DRIFTWOOD_CABINET, DRIFTWOOD_SLAB, DRIFTWOOD_TRAPDOOR);
+		shelf(output, DRIFTWOOD_SHELF, STRIPPED_DRIFTWOOD_LOG);
 
 		BoatloadRecipeProvider.boatRecipes(output, UABoatTypes.DRIFTWOOD);
 		WoodworksRecipeProvider.baseRecipes(output, DRIFTWOOD_PLANKS.get(), DRIFTWOOD_SLAB.get(), DRIFTWOOD_BOARDS.get(), DRIFTWOOD_BOOKSHELF.get(), CHISELED_DRIFTWOOD_BOOKSHELF.get(), DRIFTWOOD_LADDER.get(), DRIFTWOOD_BEEHIVE.get(), DRIFTWOOD_CHEST.get(), TRAPPED_DRIFTWOOD_CHEST.get(), UpgradeAquatic.MOD_ID);
@@ -111,6 +113,8 @@ public class UARecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, RIVER_WOOD, RIVER_LOG);
 		woodFromLogs(output, STRIPPED_RIVER_WOOD, STRIPPED_RIVER_LOG);
 		hangingSign(output, RIVER_HANGING_SIGNS.getFirst(), STRIPPED_RIVER_LOG);
+		cabinet(output, RIVER_CABINET, RIVER_SLAB, RIVER_TRAPDOOR);
+		shelf(output, RIVER_SHELF, STRIPPED_RIVER_LOG);
 
 		BoatloadRecipeProvider.boatRecipes(output, UABoatTypes.RIVER);
 		WoodworksRecipeProvider.baseRecipes(output, RIVER_PLANKS.get(), RIVER_SLAB.get(), RIVER_BOARDS.get(), RIVER_BOOKSHELF.get(), CHISELED_RIVER_BOOKSHELF.get(), RIVER_LADDER.get(), RIVER_BEEHIVE.get(), RIVER_CHEST.get(), TRAPPED_RIVER_CHEST.get(), UpgradeAquatic.MOD_ID);
