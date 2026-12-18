@@ -404,7 +404,7 @@ public class UALootTableProvider extends LootTableProvider {
 			this.add(FLOWERING_RUSH.get(), block -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 
 			this.add(BEACHGRASS.get(), this::createBeachgrassDrops);
-			this.add(TALL_BEACHGRASS.get(), block -> this.createTallBeachGrassDrops(block, TALL_BEACHGRASS.get()));
+			this.add(TALL_BEACHGRASS.get(), block -> this.createTallBeachGrassDrops(block, BEACHGRASS.get()));
 			this.add(BEDROLL.get(), this::createBedrollTable);
 			this.add(MULBERRY_VINE.get(), this::createMulberryVineTable);
 

@@ -457,7 +457,6 @@ public class UABlocks {
 				.addItemsBefore(of(Blocks.DRIED_KELP_BLOCK), PICKERELWEED_BLOCK, BOILED_PICKERELWEED_BLOCK, KELP_BLOCK)
 				.addItemsBefore(of(Blocks.MUSHROOM_STEM), DRIFTWOOD_LOG, RIVER_LOG)
 				.addItemsBefore(of(Blocks.AZALEA_LEAVES), RIVER_LEAVES)
-				.addItemsBefore(modLoaded(Blocks.AZALEA_LEAVES, CompatUtil.WOODWORKS), RIVER_LEAF_PILE)
 				.addItemsBefore(of(Blocks.AZALEA), RIVER_SAPLING)
 				.addItemsBefore(of(Blocks.TORCHFLOWER), WHITE_SEAROCKET, PINK_SEAROCKET)
 				.addItemsBefore(of(Blocks.PITCHER_PLANT), FLOWERING_RUSH)
@@ -477,6 +476,8 @@ public class UABlocks {
 				.addItemsAfter(ofID(UAConstants.GLOW_BERRY_BASKET), MULBERRY_PUNNET);
 
 		CreativeModeTabContentsPopulator.mod(CompatUtil.WOODWORKS + UpgradeAquatic.MOD_ID)
+				.tab(NATURAL_BLOCKS)
+				.addItemsBefore(ofID(CompatUtil.AZALEA_LEAF_PILE), RIVER_LEAF_PILE)
 				.tab(FUNCTIONAL_BLOCKS)
 				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), DRIFTWOOD_LADDER, RIVER_LADDER)
 				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), DRIFTWOOD_BEEHIVE, RIVER_BEEHIVE)

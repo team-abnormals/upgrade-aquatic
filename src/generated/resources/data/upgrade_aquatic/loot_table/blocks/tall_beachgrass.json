@@ -45,7 +45,7 @@
                   "function": "minecraft:set_count"
                 }
               ],
-              "name": "upgrade_aquatic:tall_beachgrass"
+              "name": "upgrade_aquatic:beachgrass"
             },
             {
               "type": "minecraft:item",
@@ -109,7 +109,7 @@
                   "function": "minecraft:set_count"
                 }
               ],
-              "name": "upgrade_aquatic:tall_beachgrass"
+              "name": "upgrade_aquatic:beachgrass"
             },
             {
               "type": "minecraft:item",
